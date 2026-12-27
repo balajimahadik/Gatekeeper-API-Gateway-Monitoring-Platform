@@ -132,4 +132,4 @@ GateKeeper supports the following request scenarios.
 
 Java Developer | Full Stack Developer
 
-[GitHub](https://github.com/balajimahadik) • [Live Demo]([https://gatekeeper-balaji-demo.freshmonkey1024.chatgpt.site](https://majestic-sunburst-cf235e.netlify.app/))
+[GitHub](https://github.com/balajimahadik) • [Live Demo](https://majestic-sunburst-cf235e.netlify.app/)
