@@ -1,4 +1,5 @@
 package gatekeeper.gateway.controller;
+import gatekeeper.gateway.dto.responseDto.HealthResponse;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;

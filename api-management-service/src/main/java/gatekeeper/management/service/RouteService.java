@@ -213,13 +213,19 @@ public class RouteService {
                     "pathPattern must start with the tenant prefix " + tenantPrefix);
         }
 
+        String path = request.getPathPattern();
+        if(!path.matches("/[a-zA-Z0-9._/-]+(/\\*\\*)?") || path.contains("//") || path.contains("..")) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Use a literal path or a trailing /**");
+        }
         if(!request.getTargetPathPrefix().startsWith("/")) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "targetPathPrefix must start with /");
         }
 
         try {
             URI uri = URI.create(request.getTargetBaseUrl());
-            if(!"http".equalsIgnoreCase(uri.getScheme()) && !"https".equalsIgnoreCase(uri.getScheme())) {
+            if(uri.getHost()==null || uri.getUserInfo()!=null || uri.getQuery()!=null || uri.getFragment()!=null
+                    || !Set.of("", "/").contains(uri.getPath())
+                    || (!"http".equalsIgnoreCase(uri.getScheme()) && !"https".equalsIgnoreCase(uri.getScheme()))) {
                 throw new IllegalArgumentException();
             }
         }
@@ -240,6 +246,12 @@ public class RouteService {
             if(!"ADD".equals(action) && !"REMOVE".equals(action)) {
                 throw new ApiException(HttpStatus.BAD_REQUEST,
                         "Header action must be ADD or REMOVE");
+            }
+            String header=rule.getHeaderName();
+            if(!header.matches("[a-zA-Z0-9-]+") || header.matches("(?i)(x-forwarded.*|x-api-key|x-correlation-id|x-ratelimit.*|x-real-ip|content-encoding|retry-after)")
+                    || ("ADD".equals(action) && !header.matches("(?i)x-[a-z0-9-]+"))
+                    || (rule.getHeaderValue()!=null && rule.getHeaderValue().matches("(?s).*[\\r\\n].*"))) {
+                throw new ApiException(HttpStatus.BAD_REQUEST,"Use an allowed custom X- header for ADD");
             }
             if("ADD".equals(action) &&
                     (rule.getHeaderValue() == null || rule.getHeaderValue().trim().isEmpty())) {

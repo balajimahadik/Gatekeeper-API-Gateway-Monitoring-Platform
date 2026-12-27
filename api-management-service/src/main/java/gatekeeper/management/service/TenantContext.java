@@ -26,8 +26,8 @@ public class TenantContext {
             throw new ApiException(HttpStatus.FORBIDDEN, "Tenant identity is missing");
         }
 
-        Long organizationId = ((JwtAuthenticationToken) authentication).getToken()
-                .getClaim("organizationId");
+        Number claim = ((JwtAuthenticationToken) authentication).getToken().getClaim("organizationId");
+        Long organizationId = claim == null ? null : claim.longValue();
 
         if(organizationId == null) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Tenant identity is missing");

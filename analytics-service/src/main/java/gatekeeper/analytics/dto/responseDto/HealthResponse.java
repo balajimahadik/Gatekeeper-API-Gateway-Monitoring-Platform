@@ -1,4 +1,2 @@
 package gatekeeper.analytics.dto.responseDto;
-
-public class HealthResponse {
-}
+public record HealthResponse(String service,String mongo) {}

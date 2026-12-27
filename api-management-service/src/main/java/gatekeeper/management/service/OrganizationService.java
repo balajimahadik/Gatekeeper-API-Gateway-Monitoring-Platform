@@ -87,6 +87,9 @@ public class OrganizationService {
     public OrganizationResponse update(Long id, OrganizationRequest request) {
         long startedAt = System.nanoTime();
         Organization organization = getOrganization(id);
+        if (!organization.getSlug().equals(request.getSlug())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,"Tenant slug is fixed to preserve route ownership");
+        }
         checkUnique(request.getName(), request.getSlug(), id);
         organization.setName(request.getName());
         organization.setSlug(request.getSlug());

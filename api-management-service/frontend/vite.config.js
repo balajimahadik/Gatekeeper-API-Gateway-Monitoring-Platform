@@ -8,5 +8,5 @@ export default defineConfig({
     chunkFileNames: 'assets/[name]-[hash].js',
     assetFileNames: asset => asset.names?.some(name=>name.endsWith('.css')) ? 'styles.css' : 'assets/[name]-[hash][extname]'
   } } },
-  server: { proxy: { '/api': { target: process.env.GATEKEEPER_BACKEND || 'http://localhost:8081', changeOrigin: true } } }
+  server: { proxy: { '/api/analytics': { target: process.env.GATEKEEPER_ANALYTICS || 'http://localhost:8082', changeOrigin: true }, '/api': { target: process.env.GATEKEEPER_BACKEND || 'http://localhost:8081', changeOrigin: true } } }
 });

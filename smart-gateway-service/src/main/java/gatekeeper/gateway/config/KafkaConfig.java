@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 
 @Configuration
 @EnableKafka
+@org.springframework.scheduling.annotation.EnableScheduling
 @EnableAsync
 public class KafkaConfig {
 

@@ -15,9 +15,11 @@ import java.time.LocalDateTime;
 @Service
 public class AuditService {
 
+    private final org.springframework.context.ApplicationEventPublisher events;
     private final ControlPlaneAuditRecordRepository auditRecordRepository;
 
-    public AuditService(ControlPlaneAuditRecordRepository auditRecordRepository) {
+    public AuditService(ControlPlaneAuditRecordRepository auditRecordRepository, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.auditRecordRepository = auditRecordRepository;
     }
 
@@ -42,6 +44,7 @@ public class AuditService {
         record.setCreatedAt(LocalDateTime.now());
 
         auditRecordRepository.save(record);
+        events.publishEvent(new ConfigPublisher.Change(action));
     }
 
     private String getCorrelationId() {
