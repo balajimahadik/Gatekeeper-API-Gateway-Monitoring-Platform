@@ -374,4 +374,10 @@ Java Developer | Full Stack Developer
 
 ---
 
+## License
+
+Copyright © 2026 Balaji Anantrao Mahadik. All rights reserved.
+
+Designed and developed by Balaji Anantrao Mahadik.
+
 If you find this project useful, consider giving it a ⭐ on GitHub.
