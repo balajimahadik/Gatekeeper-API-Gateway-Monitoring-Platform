@@ -374,9 +374,11 @@ Java Developer | Full Stack Developer
 
 ---
 
-## License
+## Copyright
 
-Copyright © 2026 Balaji Anantrao Mahadik. All rights reserved.
+© 2026 Balaji Anantrao Mahadik. All Rights Reserved.
+
+GateKeeper — API Gateway & Real-Time Monitoring Platform
 
 Designed and developed by Balaji Anantrao Mahadik.
 
